@@ -838,57 +838,311 @@ const escapeHtml = (value) =>
 
 
 // ======================================================
-// 07. HEADER
-// HIDE ON SCROLL
+// 07. SMART HEADER
+// Desktop: Reveal on mouse proximity
+// Mobile: Reveal on scroll up
 // ======================================================
 
 (() => {
-  const header = $(".site-header");
+  const header = document.querySelector(".site-header");
+
+  const nav = document.querySelector(".main-nav");
 
   if (!header) return;
 
-  let lastY = window.scrollY;
+  // SETTINGS
 
-  const threshold = 12;
+  const REVEAL_ZONE = 24;
+  const HIDE_DELAY = 600;
+  const TOP_THRESHOLD = 40;
+  const SCROLL_THRESHOLD = 10;
 
-  window.addEventListener(
-    "scroll",
+  // DEVICE DETECTION
 
-    () => {
-      const y = window.scrollY;
+  const desktopPointer = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  );
 
-      const diff = y - lastY;
+  // STATE
 
-      // Keep header visible when menu is open
+  let lastScrollY = window.scrollY;
 
-      if (
-        y < 40 ||
-        $(".main-nav.is-open")
-      ) {
-        header.classList.remove("is-hidden");
+  let hideTimeout = null;
 
-        lastY = y;
+  let pointerInside = false;
+
+  let pointerNearTop = false;
+
+  let keyboardNavigation = false;
+
+  // ====================================================
+  // HELPERS
+  // ====================================================
+
+  const menuIsOpen = () =>
+    nav?.classList.contains("is-open") ?? false;
+
+  const isAtTop = () =>
+    window.scrollY <= TOP_THRESHOLD;
+
+  const keyboardFocusInside = () =>
+    keyboardNavigation &&
+    header.contains(document.activeElement);
+
+  const clearHideTimeout = () => {
+    window.clearTimeout(hideTimeout);
+
+    hideTimeout = null;
+  };
+
+  // ====================================================
+  // SHOW HEADER
+  // ====================================================
+
+  const showHeader = () => {
+    clearHideTimeout();
+
+    header.classList.remove("is-hidden");
+  };
+
+  // ====================================================
+  // HIDE HEADER
+  // ====================================================
+
+  const hideHeader = () => {
+    if (
+      isAtTop() ||
+      menuIsOpen() ||
+      keyboardFocusInside()
+    ) {
+      return;
+    }
+
+    if (
+      desktopPointer.matches &&
+      (pointerInside || pointerNearTop)
+    ) {
+      return;
+    }
+
+    header.classList.add("is-hidden");
+  };
+
+  // ====================================================
+  // DELAYED HIDE
+  // ====================================================
+
+  const scheduleHide = () => {
+    clearHideTimeout();
+
+    hideTimeout = window.setTimeout(() => {
+      hideHeader();
+    }, HIDE_DELAY);
+  };
+
+  // ====================================================
+  // DESKTOP — MOUSE POSITION
+  // ====================================================
+
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (!desktopPointer.matches) return;
+
+      if (event.pointerType === "touch") return;
+
+      const nearTop =
+        event.clientY <= REVEAL_ZONE;
+
+      if (nearTop === pointerNearTop) return;
+
+      pointerNearTop = nearTop;
+
+      if (pointerNearTop) {
+        showHeader();
 
         return;
       }
 
-      // Scroll down
-
-      if (diff > threshold) {
-        header.classList.add("is-hidden");
+      if (!pointerInside && !isAtTop()) {
+        scheduleHide();
       }
-
-      // Scroll up
-
-      if (diff < -threshold) {
-        header.classList.remove("is-hidden");
-      }
-
-      lastY = y;
     },
-
     {
       passive: true,
     }
   );
+
+  // ====================================================
+  // POINTER ENTERS HEADER
+  // ====================================================
+
+  header.addEventListener("pointerenter", (event) => {
+    if (!desktopPointer.matches) return;
+
+    if (event.pointerType === "touch") return;
+
+    pointerInside = true;
+
+    showHeader();
+  });
+
+  // ====================================================
+  // POINTER LEAVES HEADER
+  // ====================================================
+
+  header.addEventListener("pointerleave", (event) => {
+    if (!desktopPointer.matches) return;
+
+    if (event.pointerType === "touch") return;
+
+    pointerInside = false;
+
+    pointerNearTop =
+      event.clientY >= 0 &&
+      event.clientY <= REVEAL_ZONE;
+
+    if (!isAtTop()) {
+      scheduleHide();
+    }
+  });
+
+  // ====================================================
+  // POINTER LEAVES BROWSER WINDOW
+  // ====================================================
+
+  document.addEventListener("pointerout", (event) => {
+    if (event.relatedTarget !== null) return;
+
+    if (!desktopPointer.matches) return;
+
+    pointerInside = false;
+    pointerNearTop = false;
+
+    if (!isAtTop()) {
+      scheduleHide();
+    }
+  });
+
+  // ====================================================
+  // SCROLL BEHAVIOUR
+  // ====================================================
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      const currentY = Math.max(0, window.scrollY);
+
+      const difference = currentY - lastScrollY;
+
+      // Always visible at the top
+
+      if (isAtTop()) {
+        showHeader();
+
+        lastScrollY = currentY;
+
+        return;
+      }
+
+      // Keep navigation accessible
+
+      if (menuIsOpen() || keyboardFocusInside()) {
+        showHeader();
+
+        lastScrollY = currentY;
+
+        return;
+      }
+
+      // DESKTOP
+
+      if (desktopPointer.matches) {
+        if (
+          !pointerInside &&
+          !pointerNearTop &&
+          hideTimeout === null
+        ) {
+          hideHeader();
+        }
+
+        lastScrollY = currentY;
+
+        return;
+      }
+
+      // MOBILE & TOUCH DEVICES
+
+      if (Math.abs(difference) < SCROLL_THRESHOLD) {
+        return;
+      }
+
+      if (difference > 0) {
+        hideHeader();
+      } else {
+        showHeader();
+      }
+
+      lastScrollY = currentY;
+    },
+    {
+      passive: true,
+    }
+  );
+
+  // ====================================================
+  // KEYBOARD ACCESSIBILITY
+  // ====================================================
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") {
+      keyboardNavigation = true;
+    }
+  });
+
+  document.addEventListener("pointerdown", () => {
+    keyboardNavigation = false;
+  });
+
+  header.addEventListener("focusin", () => {
+    if (keyboardNavigation) {
+      showHeader();
+    }
+  });
+
+  header.addEventListener("focusout", () => {
+    if (!desktopPointer.matches) return;
+
+    if (!pointerInside && !isAtTop()) {
+      scheduleHide();
+    }
+  });
+
+  // ====================================================
+  // DEVICE CHANGES
+  // ====================================================
+
+  desktopPointer.addEventListener("change", () => {
+    pointerInside = false;
+
+    pointerNearTop = false;
+
+    lastScrollY = window.scrollY;
+
+    showHeader();
+
+    if (desktopPointer.matches && !isAtTop()) {
+      scheduleHide();
+    }
+  });
+
+  // ====================================================
+  // INITIAL STATE
+  // ====================================================
+
+  if (isAtTop()) {
+    showHeader();
+  } else if (desktopPointer.matches) {
+    hideHeader();
+  }
 })();

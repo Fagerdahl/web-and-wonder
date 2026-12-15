@@ -1,27 +1,38 @@
 <!doctype html>
 <html lang="sv">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- FORCE LIGHT MODE -->
 
-<meta
-  name="color-scheme"
-  content="only light"
-/>
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta
+      name="color-scheme"
+      content="only light"
+    />
 
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
 
-    <title>Recensioner | Web & Wonder Admin</title>
- <!-- FAVICON -->
+    <meta
+      name="robots"
+      content="noindex, nofollow"
+    />
+
+    <title>
+      Administration | Web & Wonder
+    </title>
+
+    <!-- FAVICON -->
 
     <link
-      rel="icon"
-      type="image/x-icon"
-      href="/favicon.ico"
-    />
+  rel="icon"
+  type="image/x-icon"
+  href="./favicon.ico?v=2"
+/>
+
+    <!-- GOOGLE FONTS -->
 
     <link
       rel="preconnect"
@@ -35,73 +46,129 @@
     />
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- STYLESHEETS -->
 
     <link
       rel="stylesheet"
       href="./style.css"
     />
 
-    <script
-      defer
-      src="./admin.js"
-    ></script>
+    <link
+      rel="stylesheet"
+      href="./admin.css"
+    />
+
+    <!-- JAVASCRIPT -->
+
+    <script defer src="./admin.js"></script>
+
   </head>
 
   <body class="admin-page">
-    <main class="admin-container">
 
-      <!-- ==============================
-           HEADER
-      ============================== -->
+    <!-- ==========================================
+         ADMIN HEADER
+         ========================================== -->
 
-      <header class="admin-header">
-        <div>
-          <p class="eyebrow">
-            Web & Wonder
-          </p>
+    <header class="admin-topbar">
 
-          <h1>
-            Recensioner
-          </h1>
-
-          <p>
-            Här hanterar du recensioner som skickats in från hemsidan.
-          </p>
-        </div>
+      <div class="admin-topbar-inner">
 
         <a
           href="/"
-          class="button ghost"
+          class="admin-brand"
+          aria-label="Till Web & Wonder"
         >
-          Till hemsidan
-        </a>
-      </header>
 
-      <!-- ==============================
-           ADMIN LOGIN
-      ============================== -->
+          <img
+            src="logoinv.webp"
+            alt=""
+            class="admin-logo"
+          />
+
+          <div class="admin-brand-text">
+
+            <span class="admin-brand-name">
+              Web &amp; Wonder
+            </span>
+
+            <span class="admin-brand-label">
+              Administration
+            </span>
+
+          </div>
+
+        </a>
+
+        <a
+          href="/"
+          class="admin-home-link"
+        >
+
+          <span aria-hidden="true">←</span>
+
+          Till hemsidan
+
+        </a>
+
+      </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+         ========================================== -->
+
+    <main class="admin-container">
+
+      <!-- ========================================
+           LOGIN
+           ======================================== -->
 
       <section
         class="admin-login"
         data-admin-login
+        aria-labelledby="admin-login-title"
       >
-        <h2>
-          Admin
-        </h2>
 
-        <p>
-          Logga in för att hantera recensioner.
-        </p>
+        <div class="admin-login-header">
+
+          <img
+            src="logoinv.webp"
+            alt=""
+            class="admin-login-logo"
+          />
+
+          <p class="eyebrow">
+            Web &amp; Wonder Admin
+          </p>
+
+          <h1 id="admin-login-title">
+            Välkommen tillbaka
+          </h1>
+
+          <p>
+            Logga in för att granska och hantera
+            dina omdömen.
+          </p>
+
+        </div>
 
         <form
           class="admin-login-form"
           data-login-form
+          method="post"
         >
 
+          <!-- USERNAME -->
+
           <div class="form-field">
+
             <label for="admin-username">
               Användarnamn
             </label>
@@ -110,71 +177,265 @@
               type="text"
               id="admin-username"
               name="username"
+              placeholder="Ditt användarnamn"
               autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
               required
             />
+
           </div>
 
+          <!-- PASSWORD -->
+
           <div class="form-field">
+
             <label for="admin-password">
               Lösenord
             </label>
 
-            <input
-              type="password"
-              id="admin-password"
-              name="password"
-              autocomplete="current-password"
-              required
-            />
+            <div class="admin-password-wrapper">
+
+              <input
+                type="password"
+                id="admin-password"
+                name="password"
+                placeholder="Ditt lösenord"
+                autocomplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                class="admin-password-toggle"
+                data-password-toggle
+                aria-controls="admin-password"
+                aria-pressed="false"
+                aria-label="Visa lösenord"
+              >
+                Visa
+              </button>
+
+            </div>
+
           </div>
+
+          <!-- LOGIN BUTTON -->
 
           <button
             type="submit"
-            class="button primary"
+            class="button primary admin-login-button"
           >
             Logga in
           </button>
 
+          <!-- LOGIN MESSAGE -->
+
           <p
             class="admin-message"
             data-admin-message
+            role="status"
             aria-live="polite"
           ></p>
+
         </form>
+
       </section>
 
-      <!-- ==============================
-           REVIEWS
-      ============================== -->
+
+      <!-- ========================================
+           ADMIN DASHBOARD
+           ======================================== -->
 
       <section
         class="admin-reviews"
         data-admin-reviews
+        aria-labelledby="admin-dashboard-title"
         hidden
       >
 
-        <!-- TOOLBAR -->
+        <!-- DASHBOARD HEADER -->
 
-        <div class="admin-toolbar">
+        <header class="admin-header">
+
           <div>
-            <h2>
-              Inskickade recensioner
-            </h2>
 
-            <p data-review-count>
-              Laddar recensioner...
+            <p class="eyebrow">
+              Administration
             </p>
+
+            <h1 id="admin-dashboard-title">
+              Omdömen
+            </h1>
+
+            <p class="admin-description">
+              Granska, godkänn och hantera omdömen
+              som skickats in via Web &amp; Wonder.
+            </p>
+
           </div>
 
           <button
             type="button"
-            class="button ghost"
+            class="button ghost admin-logout"
             data-logout
           >
             Logga ut
           </button>
+
+        </header>
+
+
+        <!-- ======================================
+             OVERVIEW
+             ====================================== -->
+
+        <div class="admin-overview">
+
+          <div class="admin-overview-content">
+
+            <span class="admin-overview-label">
+              Översikt
+            </span>
+
+            <p
+              class="admin-review-count"
+              data-review-count
+              aria-live="polite"
+            >
+              Laddar omdömen...
+            </p>
+
+          </div>
+
+          <div class="admin-overview-info">
+
+            <span
+              class="admin-overview-icon"
+              aria-hidden="true"
+            >
+              ✦
+            </span>
+
+            <p>
+              Kontrollera gärna innehåll och
+              publiceringsgodkännande innan du
+              publicerar ett omdöme.
+            </p>
+
+          </div>
+
         </div>
+
+
+        <!-- ======================================
+             SEARCH
+             ====================================== -->
+
+        <div class="admin-toolbar">
+
+          <div>
+
+            <h2>
+              Inskickade omdömen
+            </h2>
+
+            <p class="admin-toolbar-description">
+              Sök bland dina mottagna omdömen.
+            </p>
+
+          </div>
+
+          <div class="admin-search">
+
+            <label
+              for="admin-search-input"
+              class="admin-search-label"
+            >
+              Sök omdöme
+            </label>
+
+            <div class="admin-search-wrapper">
+
+              <svg
+                class="admin-search-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="7"
+                />
+
+                <path d="M16 16L21 21" />
+
+              </svg>
+
+              <input
+                type="search"
+                id="admin-search-input"
+                placeholder="Namn, företag eller fritext..."
+                autocomplete="off"
+                data-admin-search
+              />
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- SEARCH RESULTS -->
+
+        <p
+          class="admin-search-result"
+          data-search-result
+          aria-live="polite"
+          hidden
+        ></p>
+
+
+        <!-- EMPTY SEARCH STATE -->
+
+        <div
+          class="admin-empty-state"
+          data-search-empty
+          hidden
+        >
+
+          <h3>
+            Inga matchande omdömen
+          </h3>
+
+          <p>
+            Prova ett annat sökord eller
+            återställ sökningen.
+          </p>
+
+          <button
+            type="button"
+            class="button ghost"
+            data-clear-search
+          >
+            Rensa sökning
+          </button>
+
+        </div>
+
+
+        <!-- ======================================
+             REVIEW LIST
+             ====================================== -->
 
         <div
           class="admin-review-list"
@@ -182,6 +443,22 @@
         ></div>
 
       </section>
+
     </main>
+
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+
+    <footer class="admin-footer">
+
+      <p>
+        Web &amp; Wonder · Administration
+      </p>
+
+    </footer>
+
   </body>
+
 </html>
