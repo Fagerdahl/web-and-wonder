@@ -2,24 +2,30 @@
 <html lang="sv">
   <head>
     <meta charset="UTF-8" />
+
     <!-- FORCE LIGHT MODE -->
 
-<meta
-  name="color-scheme"
-  content="only light"
-/>
-
-    <title>Web & Wonder – Webb- och Systemutveckling</title>
-<link
-  rel="icon"
-  type="image/x-icon"
-  href="./favicon.ico?v=2"
-/>
+    <meta
+      name="color-scheme"
+      content="only light"
+    />
 
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
+
+    <title>Web &amp; Wonder – Webb- och Systemutveckling</title>
+
+    <!-- FAVICON -->
+
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="./favicon.ico?v=2"
+    />
+
+    <!-- GOOGLE FONTS -->
 
     <link
       rel="preconnect"
@@ -33,81 +39,94 @@
     />
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
       rel="stylesheet"
     />
+
+    <!-- CSS -->
 
     <link
       rel="stylesheet"
       href="./style.css"
     />
 
-    <script
-      defer
-      src="./main.js"
-    ></script>
+    <!-- JAVASCRIPT -->
+
+    <script defer src="./main.js"></script>
   </head>
 
   <body id="top">
+
+    <!-- ==============================
+         BACKGROUND LOGO
+    ============================== -->
+
     <img
       src="loggasmaller.webp"
       alt=""
       class="body-logo-bg"
     />
 
+    <!-- ==============================
+         HEADER
+    ============================== -->
+
     <header class="site-header">
+
       <div class="brand">
 
-  <a
-    href="#top"
-    aria-label="Till startsidan"
-  >
-    <img
-      src="logoinv.webp"
-      class="logo"
-      alt="Web &amp; Wonder logotyp"
-    />
-  </a>
+        <a
+          href="#top"
+          aria-label="Till startsidan"
+        >
+          <img
+            src="logoinv.webp"
+            class="logo"
+            alt="Web &amp; Wonder logotyp"
+          />
+        </a>
 
-  <a
-    href="#top"
-    class="brand-name"
-  >
-    Web &amp; Wonder
+        <a
+          href="#top"
+          class="brand-name"
+        >
+          Web &amp; Wonder
 
-    <svg
-      class="brand-flourish"
-      viewBox="0 0 340 38"
-      aria-hidden="true"
-    >
-      <path
-        d="
-          M8 55
-          C4 50 7 43 14 38
-          C52 12 96 15 136 27
-          C178 40 214 63 255 72
-          C297 81 337 78 366 61
-          C381 52 388 39 386 27
-          C384 17 376 12 368 13
-          C360 14 356 20 359 25
-          C361 29 366 30 371 27
-        "
-      />
-    </svg>
+          <svg
+            class="brand-flourish"
+            viewBox="0 0 340 38"
+            aria-hidden="true"
+          >
+            <path
+              d="
+                M8 55
+                C4 50 7 43 14 38
+                C52 12 96 15 136 27
+                C178 40 214 63 255 72
+                C297 81 337 78 366 61
+                C381 52 388 39 386 27
+                C384 17 376 12 368 13
+                C360 14 356 20 359 25
+                C361 29 366 30 371 27
+              "
+            />
+          </svg>
 
-  </a>
+        </a>
 
-  <!--
-  <button
-    class="lang-toggle"
-    type="button"
-    data-lang-toggle
-  >
-    EN
-  </button>
-  -->
+        <!--
+        <button
+          class="lang-toggle"
+          type="button"
+          data-lang-toggle
+        >
+          EN
+        </button>
+        -->
 
-</div>
+      </div>
+
+      <!-- MOBILE MENU -->
 
       <button
         class="nav-toggle"
@@ -121,9 +140,12 @@
         <span class="nav-toggle-bar"></span>
       </button>
 
+      <!-- NAVIGATION -->
+
       <nav
         class="main-nav"
         id="mainNav"
+        aria-label="Huvudmeny"
       >
         <a href="#tjanster">Tjänster</a>
         <a href="#recensioner">Omdömen</a>
@@ -131,30 +153,37 @@
         <a href="#om">Om</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
+
     </header>
 
     <main>
+
       <!-- ==============================
            HERO
       ============================== -->
 
       <section class="hero">
+
         <div class="hero-content">
+
           <p class="eyebrow">
-            Webb- & Systemutveckling | från idé till leverans
+            Webb- &amp; Systemutveckling | från idé till leverans
           </p>
 
           <h1>
-            Digitala upplevelser med värme, precision och edge.
+            Digitala upplevelser med värme,
+            precision och edge.
           </h1>
 
           <p class="hero-text">
-            Jag utvecklar digitala produkter med modern teknik och
-            känsla för detaljer. Skräddarsydda, robusta och visuellt
-            starka digitala upplevelser är min profession.
+            Jag utvecklar digitala produkter med modern
+            teknik och känsla för detaljer.
+            Skräddarsydda, robusta och visuellt starka
+            digitala upplevelser är min profession.
           </p>
 
           <div class="hero-actions">
+
             <a
               href="#kontakt"
               class="button primary"
@@ -168,11 +197,17 @@
             >
               Se vad jag erbjuder
             </a>
+
           </div>
+
         </div>
 
+        <!-- HERO PANEL -->
+
         <div class="hero-panel">
+
           <div class="hero-tag">
+
             <span class="hero-tag-label">
               Fokus
             </span>
@@ -180,9 +215,11 @@
             <span class="hero-tag-value">
               Användarupplevelse · Effektivisering · Systemarkitektur
             </span>
+
           </div>
 
           <div class="hero-tag">
+
             <span class="hero-tag-label">
               Toppkompetenser
             </span>
@@ -190,8 +227,11 @@
             <span class="hero-tag-value">
               Systemutveckling · Design · Kommunikation
             </span>
+
           </div>
+
         </div>
+
       </section>
 
       <!-- ==============================
@@ -202,81 +242,101 @@
         id="tjanster"
         class="section"
       >
+
         <header class="section-header">
+
           <h2>Tjänster</h2>
 
           <p>
             Digitala lösningar, från idé till leverans.
           </p>
+
         </header>
 
         <div class="grid cards">
 
-
           <article class="card">
+
             <h3>
-              Digitala verktyg & system
+              Digitala verktyg &amp; system
             </h3>
 
             <p>
-              Jag utvecklar digitala lösningar som löser riktiga behov.
-              Till exempel bokningssystem, formulärflöden, adminvyer,
-              ärende- och kundhantering, samt specialanpassade funktioner.
-              Jag utvecklar i frontend, backend och strukturen däremellan.
+              Jag utvecklar digitala lösningar som löser
+              riktiga behov. Till exempel bokningssystem,
+              formulärflöden, adminvyer, ärende- och
+              kundhantering, samt specialanpassade
+              funktioner. Jag utvecklar i frontend,
+              backend och strukturen däremellan.
             </p>
+
           </article>
 
           <article class="card">
+
             <h3>
               Hemsidor för företag
             </h3>
 
             <p>
-              Jag bygger skräddarsydda hemsidor för företag som vill
-              synas, växa och skapa förtroende digitalt. Varje lösning
-              utformas med fokus på användarupplevelse, tydlig struktur
-              och ett enhetligt, visuellt uttryck som speglar
-              varumärket.
+              Jag bygger skräddarsydda hemsidor för
+              företag som vill synas, växa och skapa
+              förtroende digitalt. Varje lösning utformas
+              med fokus på användarupplevelse, tydlig
+              struktur och ett enhetligt, visuellt
+              uttryck som speglar varumärket.
             </p>
+
           </article>
 
           <article class="card">
+
             <h3>
-              Design & prototyper
+              Design &amp; prototyper
             </h3>
 
             <p>
-              Jag tar fram visuella riktningar och prototyper som
-              hjälper företag att landa rätt innan utvecklingen börjar.
-              Det skapar tydlighet i processen och säkerställer att den
-              tekniska lösningen verkligen matchar behovet och visionen.
+              Jag tar fram visuella riktningar och
+              prototyper som hjälper företag att landa
+              rätt innan utvecklingen börjar. Det skapar
+              tydlighet i processen och säkerställer
+              att den tekniska lösningen verkligen
+              matchar behovet och visionen.
             </p>
+
           </article>
+
         </div>
+
       </section>
 
       <!-- ==============================
-           RECENSIONER
+           KUNDOMDÖMEN
       ============================== -->
 
       <section
         class="section section-testimonials"
         id="recensioner"
       >
+
         <header class="section-header">
+
           <h2>Kundomdömen</h2>
 
           <p>
             Här visas recensioner från kunder och samarbeten.
           </p>
+
         </header>
 
-        <!-- CAROUSEL -->
+        <!-- REVIEW CAROUSEL -->
 
         <div
           class="testimonial-carousel"
+          role="region"
           aria-label="Kundrecensioner"
         >
+
           <div
             class="testimonial-track"
             id="testimonialTrack"
@@ -304,327 +364,414 @@
             role="tablist"
             aria-label="Välj kundomdöme"
           ></div>
+
         </div>
 
-        <!-- RECENSIONSFORMULÄR -->
+        <!-- ==============================
+             LÄMNA ETT OMDÖME
+        ============================== -->
 
         <div class="review-section">
-  <button
-    class="review-toggle"
-    type="button"
-    aria-expanded="false"
-    aria-controls="reviewFormContent"
-  >
-    <span class="review-toggle-icon">✦</span>
 
-    <span class="review-toggle-text">
-      <span class="review-toggle-eyebrow">
-        Har vi arbetat tillsammans?
-      </span>
+          <button
+            class="review-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="reviewFormContent"
+          >
 
-      <span class="review-toggle-title">
-        Lämna ett omdöme
-      </span>
+            <span
+              class="review-toggle-icon"
+              aria-hidden="true"
+            >
+              ✦
+            </span>
 
-      <span class="review-toggle-description">
-        Klicka här för att dela din upplevelse
-      </span>
-    </span>
+            <span class="review-toggle-text">
 
-    <span
-      class="review-toggle-arrow"
-      aria-hidden="true"
-    >
-      ↓
-    </span>
-  </button>
+              <span class="review-toggle-eyebrow">
+                Har vi arbetat tillsammans?
+              </span>
 
-  <div
-    class="review-form-wrapper"
-    id="reviewFormContent"
-    hidden
-  >
-    <div class="review-form-intro">
-      <p>
-        Dela gärna din upplevelse. Din recension publiceras först
-        efter att den har granskats och godkänts.
-      </p>
-    </div>
+              <span class="review-toggle-title">
+                Lämna ett omdöme
+              </span>
 
-    <form class="review-form">
-      <div class="form-field">
-        <label for="review-name">
-          Namn *
-        </label>
+              <span class="review-toggle-description">
+                Klicka här för att dela din upplevelse
+              </span>
 
-        <input
-          type="text"
-          id="review-name"
-          name="name"
-          maxlength="80"
-          autocomplete="name"
-          required
-        />
-      </div>
+            </span>
 
-      <div class="form-field">
-        <label for="review-email">
-          E-post
-        </label>
+            <span
+              class="review-toggle-arrow"
+              aria-hidden="true"
+            >
+              ↓
+            </span>
 
-        <input
-          type="email"
-          id="review-email"
-          name="email"
-          maxlength="150"
-          autocomplete="email"
-        />
+          </button>
 
-        <small>
-          Din e-postadress visas inte på hemsidan.
-        </small>
-      </div>
+          <!-- REVIEW FORM -->
 
-      <div class="review-form-row">
-        <div class="form-field">
-          <label for="review-role">
-            Roll
-          </label>
+          <div
+            class="review-form-wrapper"
+            id="reviewFormContent"
+            hidden
+          >
 
-          <input
-            type="text"
-            id="review-role"
-            name="role"
-            maxlength="100"
-            placeholder="Ex. VD"
-          />
+            <div class="review-form-intro">
+
+              <p>
+                Dela gärna din upplevelse.
+                Din recension publiceras först efter att
+                den har granskats och godkänts.
+              </p>
+
+            </div>
+
+            <form class="review-form">
+
+              <!-- NAME -->
+
+              <div class="form-field">
+
+                <label for="review-name">
+                  Namn *
+                </label>
+
+                <input
+                  type="text"
+                  id="review-name"
+                  name="name"
+                  maxlength="80"
+                  autocomplete="name"
+                  required
+                />
+
+              </div>
+
+              <!-- EMAIL -->
+
+              <div class="form-field">
+
+                <label for="review-email">
+                  E-post
+                </label>
+
+                <input
+                  type="email"
+                  id="review-email"
+                  name="email"
+                  maxlength="150"
+                  autocomplete="email"
+                  aria-describedby="review-email-info"
+                />
+
+                <small id="review-email-info">
+                  Din e-postadress visas inte på hemsidan.
+                </small>
+
+              </div>
+
+              <!-- ROLE AND COMPANY -->
+
+              <div class="review-form-row">
+
+                <div class="form-field">
+
+                  <label for="review-role">
+                    Roll
+                  </label>
+
+                  <input
+                    type="text"
+                    id="review-role"
+                    name="role"
+                    maxlength="100"
+                    placeholder="Ex. VD"
+                  />
+
+                </div>
+
+                <div class="form-field">
+
+                  <label for="review-company">
+                    Företag
+                  </label>
+
+                  <input
+                    type="text"
+                    id="review-company"
+                    name="company"
+                    maxlength="100"
+                    placeholder="Ex. Företag AB"
+                  />
+
+                </div>
+
+              </div>
+
+              <!-- REVIEW TEXT -->
+
+              <div class="form-field">
+
+                <label for="review-quote">
+                  Din recension *
+                </label>
+
+                <textarea
+                  id="review-quote"
+                  name="quote"
+                  rows="5"
+                  minlength="10"
+                  maxlength="800"
+                  placeholder="Hur skulle du beskriva mig för någon som funderar på att anlita mig?"
+                  required
+                ></textarea>
+
+              </div>
+
+              <!-- SPAM PROTECTION -->
+
+              <div
+                class="review-honeypot"
+                aria-hidden="true"
+              >
+
+                <label for="review-website">
+                  Website
+                </label>
+
+                <input
+                  type="text"
+                  id="review-website"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+
+              </div>
+
+              <!-- SUBMIT REVIEW -->
+
+              <button
+                type="submit"
+                class="button primary review-submit"
+              >
+                Skicka recension
+              </button>
+
+              <p
+                class="review-message"
+                aria-live="polite"
+              ></p>
+
+            </form>
+
+          </div>
+
         </div>
 
-        <div class="form-field">
-          <label for="review-company">
-            Företag
-          </label>
+      </section>
 
-          <input
-            type="text"
-            id="review-company"
-            name="company"
-            maxlength="100"
-            placeholder="Ex. Företag AB"
-          />
-        </div>
-      </div>
-
-      <div class="form-field">
-        <label for="review-quote">
-          Din recension *
-        </label>
-
-        <textarea
-          id="review-quote"
-          name="quote"
-          rows="5"
-          minlength="10"
-          maxlength="800"
-          placeholder="Hur skulle du beskriva mig för någon som funderar på att anlita mig?"
-          required
-        ></textarea>
-      </div>
-
-      <div
-        class="review-honeypot"
-        aria-hidden="true"
-      >
-        <label for="review-website">
-          Website
-        </label>
-
-        <input
-          type="text"
-          id="review-website"
-          name="website"
-          tabindex="-1"
-          autocomplete="off"
-        />
-      </div>
-
-      <button
-        type="submit"
-        class="button primary review-submit"
-      >
-        Skicka recension
-      </button>
-
-      <p
-        class="review-message"
-        aria-live="polite"
-      ></p>
-
-    </form>
-
-  </div>
-
-</div>
-
-</section>
-
-<!-- ==============================
-     PROCESS
-     ============================== -->
+      <!-- ==============================
+           SÅ JOBBAR JAG
+      ============================== -->
 
       <section
         id="process"
         class="section section-alt"
       >
+
         <header class="section-header">
+
           <h2>
             Så jobbar jag
           </h2>
 
           <p>
-            En tydlig, lugn och strukturerad process, där du vet vad
-            som händer & när.
+            En tydlig, lugn och strukturerad process,
+            där du vet vad som händer &amp; när.
           </p>
+
         </header>
 
         <ol class="process-list">
+
+          <!-- STEP 01 -->
+
           <li>
+
             <span class="process-step">
               01
             </span>
 
             <div>
+
               <h3>
-                Lyssna & förstå
+                Lyssna &amp; förstå
               </h3>
 
               <p>
-                Jag lyssnar på vad du behöver hjälp med och hur du vill
-                nå ut digitalt.
+                Jag lyssnar på vad du behöver hjälp med
+                och hur du vill nå ut digitalt.
 
                 <br />
 
-                Behöver du en hemsida, ett bokningssystem till din
-                B&amp;B eller ett ärendehanteringssystem för dina
-                anställda?
+                Behöver du en hemsida, ett bokningssystem
+                till din B&amp;B eller ett
+                ärendehanteringssystem för dina anställda?
 
                 <br />
 
-                Vi bollar idéer & kartlägger behoven.
+                Vi bollar idéer &amp; kartlägger behoven.
               </p>
+
             </div>
+
           </li>
 
+          <!-- STEP 02 -->
+
           <li>
+
             <span class="process-step">
               02
             </span>
 
             <div>
+
               <h3>
-                Skissa & designa
+                Skissa &amp; designa
               </h3>
 
               <p>
-                Jag tar fram en första visuell riktning, samt relevanta
-                prisförslag som vi stämmer av.
+                Jag tar fram en första visuell riktning,
+                samt relevanta prisförslag som vi
+                stämmer av.
 
                 <br />
 
-                När vi är överens tar jag fram en mer detaljerad design
-                eller prototyp.
+                När vi är överens tar jag fram en mer
+                detaljerad design eller prototyp.
               </p>
+
             </div>
+
           </li>
 
+          <!-- STEP 03 -->
+
           <li>
+
             <span class="process-step">
               03
             </span>
 
             <div>
+
               <h3>
-                Bygga & leverera
+                Bygga &amp; leverera
               </h3>
 
               <p>
-                När våra visioner är synkade börjar jag att bygga den
-                tekniska lösningen.
+                När våra visioner är synkade börjar jag
+                att bygga den tekniska lösningen.
 
                 <br />
 
-                Jag håller dig uppdaterad under hela processen och ser
-                till att allt känns rätt innan jag levererar produkten.
+                Jag håller dig uppdaterad under hela
+                processen och ser till att allt känns
+                rätt innan jag levererar produkten.
 
                 <br />
 
-                Jag finns också till hands efteråt för support &
-                vidareutveckling.
+                Jag finns också till hands efteråt för
+                support &amp; vidareutveckling.
               </p>
+
             </div>
+
           </li>
+
         </ol>
+
       </section>
 
-    <!-- =====================================================
-     SAMARBETE & FAKTURERING
-     ===================================================== -->
+      <!-- ==============================
+           SAMARBETE & FAKTURERING
+      ============================== -->
 
-<section id="fakturering" class="section">
+      <section
+        id="fakturering"
+        class="section"
+      >
 
-  <header class="section-header">
+        <header class="section-header">
 
-    <span class="eyebrow">
-      Samarbete &amp; fakturering
-    </span>
+          <span class="eyebrow">
+            Samarbete &amp; fakturering
+          </span>
 
-    <h2>
-      Tryggt & Tydligt
-    </h2>
+          <h2>
+            Tryggt &amp; Tydligt
+          </h2>
 
-    <p>
-  Som frilansande systemutvecklare
-      erbjuder jag både enskilda uppdrag &
-      långsiktiga samarbeten, mot fakturering.
-    </p>
+          <p>
+            Som frilansande systemutvecklare erbjuder
+            jag både enskilda uppdrag &amp; långsiktiga
+            samarbeten, mot fakturering.
+          </p>
 
-  </header>
+        </header>
 
-  <details class="billing-details">
+        <details class="billing-details">
 
-    <summary class="billing-summary">
+          <summary class="billing-summary">
 
-      <span class="billing-title">
-        Så fungerar faktureringen
-      </span>
+            <span class="billing-title">
+              Så fungerar faktureringen
+            </span>
 
-      <span class="billing-arrow" aria-hidden="true">
-        ↓
-      </span>
+            <span
+              class="billing-arrow"
+              aria-hidden="true"
+            >
+              ↓
+            </span>
 
-    </summary>
+          </summary>
 
-    <div class="billing-content">
+          <div class="billing-content">
 
-      <p>
-        Inför varje uppdrag ger jag en exakt bild om omfattning, tidsåtgång och kostnad.
-        Jag formulerar sedan ett tydligt avtal, som alla parter ska skriva under innan uppdraget påbörjas.
-        Jag fakturerar sedan i efterhand, baserat på det vi kommit överens om.
-      </p>
+            <p>
+              Inför varje uppdrag ger jag en exakt bild
+              om omfattning, tidsåtgång och kostnad.
+              Jag formulerar sedan ett tydligt avtal,
+              som alla parter ska skriva under innan
+              uppdraget påbörjas. Jag fakturerar sedan
+              i efterhand, baserat på det vi kommit
+              överens om.
+            </p>
 
-      <p>
-        Faktureringen sker via ett av marknadens bästa egenanställningsföretag, som assisterar frilansande konsulter med administration, fakturering och skatter.
-      </p>
+            <p>
+              Faktureringen sker via ett av marknadens
+              bästa egenanställningsföretag, som
+              assisterar frilansande konsulter med
+              administration, fakturering och skatter.
+            </p>
 
-      <p>
-        Jag finns tillgänglig för frågor och avstämningar under hela uppdraget.
-      </p>
+            <p>
+              Jag finns tillgänglig för frågor och
+              avstämningar under hela uppdraget.
+            </p>
 
-    </div>
+          </div>
 
-  </details>
+        </details>
 
-</section>
+      </section>
 
       <!-- ==============================
            OM MIG
@@ -634,25 +781,34 @@
         id="om"
         class="section"
       >
+
         <header class="section-header">
+
           <h2>
             Om mig
           </h2>
 
           <div class="about-photo">
+
             <img
               src="ronjaprofil.webp"
               alt="Ronja Fagerdahl"
             />
+
           </div>
 
           <p class="about-tagline">
-            Mjuk teknik & starka resultat
+            Mjuk teknik &amp; starka resultat
           </p>
+
         </header>
 
+        <!-- ABOUT CONTENT -->
+
         <div class="about-layout">
-          <div>
+
+          <div class="about-text">
+
             <p>
               <strong>
                 Mitt namn är Ronja Fagerdahl.
@@ -660,198 +816,295 @@
 
               <br />
 
-              Jag har examen i fullstack-utveckling och arbetar med
+              Jag har examen i fullstack-utveckling
+              och arbetar med
 
               <strong>
-                teknik, design & kommunikation.
+                teknik, design &amp; kommunikation.
               </strong>
- <br />
-              <br />
+            </p>
 
-              <strong>För mig uppstår riktigt bra digitala upplevelser i mötet mellan robust teknik och mänsklig känsla.
-              Kod och funktion måste hålla under huven och det vi möter på skärmen behöver ha en tanke, identitet och känsla.
-              Men hur är det med AI då?</strong>
-                <br />
-                  <br />
+            <p>
+              <strong>
+                För mig uppstår riktigt bra digitala
+                upplevelser i mötet mellan robust teknik
+                och mänsklig känsla. Kod och funktion
+                måste hålla under huven och det vi möter
+                på skärmen behöver ha en tanke,
+                identitet och känsla.
+                Men hur är det med AI då?
+              </strong>
+            </p>
 
-<details class="ai-details">
+            <!-- AI INFORMATION -->
 
-  <summary class="ai-summary">
-    Min syn på Artificial Intelligence (AI) & hur jag använder det</span>
-    <span class="ai-arrow" aria-hidden="true">↓</span>
-  </summary>
+            <details class="ai-details">
 
-  <div class="ai-content">
+              <summary class="ai-summary">
 
-    <p>
-      Jag använder AI flitigt, för att effektivisera
-      och förädla mitt arbete.
-    </p>
+                <span>
+                  Min syn på Artificial Intelligence (AI)
+                  &amp; hur jag använder det
+                </span>
 
-    <p>
-      Det är ett grymt verktyg för att utforska idéer,
-      utmana lösningar och accelerera kreativa
-      och tekniska processer.
-    </p>
+                <span
+                  class="ai-arrow"
+                  aria-hidden="true"
+                >
+                  ↓
+                </span>
 
-    <p>
-      Samtidigt är utvecklingen paradoxal:
-      Ju enklare det blir att generera mer, desto
-      viktigare blir förmågan att bevara det
-      <strong>mänskliga, levande & unika.</strong>
-    </p>
+              </summary>
 
-  </div>
+              <div class="ai-content">
 
-</details>
-<br />
-<br />
+                <p>
+                  Jag använder AI flitigt, för att
+                  effektivisera och förädla mitt arbete.
+                </p>
 
-<strong>Jag vrider på idéer, granskar dem och bygger upp en gedigen förståelse för såväl kund- som systemkrav. Sen tar jag metodiskt fram de bästa lösningarna för projektet i fråga.
-</strong>
-   <br />
-   </strong>
-              <br />
+                <p>
+                  Det är ett grymt verktyg för att
+                  utforska idéer, utmana lösningar och
+                  accelerera kreativa och tekniska
+                  processer.
+                </p>
 
-          <div class="about-meta">
-            <div>
-              <span class="meta-label">
-                Styrkor
-              </span>
+                <p>
+                  Samtidigt är utvecklingen paradoxal:
+                  Ju enklare det blir att generera mer,
+                  desto viktigare blir förmågan att
+                  bevara det
 
-              <span class="meta-value">
-                <strong>
-                  Teknisk flexibilitet
-                  · Problemlösning
-                  · Noggrannhet
-                </strong>
-              </span>
-            </div>
+                  <strong>
+                    mänskliga, levande &amp; unika.
+                  </strong>
+                </p>
 
-            <div>
-              <button
-                class="tech-trigger"
-                aria-haspopup="dialog"
-              >
-                Visa teknisk stack
-              </button>
+              </div>
+
+            </details>
+
+            <!-- CLOSING TEXT -->
+
+            <p>
+              <strong>
+                Jag vrider på idéer, granskar dem och
+                bygger upp en gedigen förståelse för
+                såväl kund- som systemkrav. Sen tar
+                jag metodiskt fram de bästa lösningarna
+                för projektet i fråga.
+              </strong>
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- ==============================
+             STYRKOR & TEKNISK STACK
+        ============================== -->
+
+        <div class="about-meta">
+
+          <div>
+
+            <span class="meta-label">
+              Styrkor
+            </span>
+
+            <span class="meta-value">
+
+              <strong>
+                Teknisk flexibilitet
+                · Problemlösning
+                · Noggrannhet
+              </strong>
+
+            </span>
+
+          </div>
+
+          <div>
+
+            <button
+              type="button"
+              class="tech-trigger"
+              aria-haspopup="dialog"
+              aria-controls="techModal"
+            >
+              Visa teknisk stack
+            </button>
+
+            <!-- TECH STACK MODAL -->
+
+            <div
+              class="tech-modal"
+              id="techModal"
+              aria-hidden="true"
+            >
+
+              <div class="tech-modal-backdrop"></div>
 
               <div
-                class="tech-modal"
-                id="techModal"
-                aria-hidden="true"
+                class="tech-modal-content"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="tech-modal-title"
+                tabindex="-1"
               >
-                <div class="tech-modal-backdrop"></div>
 
-                <div
-                  class="tech-modal-content"
-                  role="dialog"
-                  aria-modal="true"
-                  tabindex="-1"
+                <button
+                  type="button"
+                  class="tech-modal-close"
+                  aria-label="Stäng"
                 >
-                  <button
-                    class="tech-modal-close"
-                    aria-label="Stäng"
-                  >
-                    ×
-                  </button>
+                  ×
+                </button>
 
-                <h3>
-  Teknisk kompetens & arbetsmetodik
-</h3>
+                <h3 id="tech-modal-title">
+                  Teknisk kompetens &amp; arbetsmetodik
+                </h3>
 
-<p class="tech-intro">
-  Fullstackutveckling med fokus på systemarkitektur,
-  tydlig ansvarsfördelning och kvalitet genom hela
-  kedjan: Från domänmodell och API till
-  användargränssnitt, testning & deployment.
-</p>
+                <p class="tech-intro">
+                  Fullstackutveckling med fokus på
+                  systemarkitektur, tydlig
+                  ansvarsfördelning och kvalitet genom
+                  hela kedjan: Från domänmodell och API
+                  till användargränssnitt, testning
+                  &amp; deployment.
+                </p>
 
-<div class="tech-section">
-  <strong>
-    Programmeringsspråk
-  </strong>
+                <!-- PROGRAMMING LANGUAGES -->
 
-  <span>
-    Java · JavaScript · TypeScript · C#
-  </span>
-</div>
+                <div class="tech-section">
 
-<div class="tech-section">
-  <strong>
-    Frontend & Webb
-  </strong>
+                  <strong>
+                    Programmeringsspråk
+                  </strong>
 
-  <span>
-    React · Next.js · HTML · CSS · Tailwind CSS · Sass
-  </span>
-</div>
+                  <span>
+                    Java · JavaScript · TypeScript · C#
+                  </span>
 
-<div class="tech-section">
-  <strong>
-    Backend & API
-  </strong>
-
-  <span>
-    Java · Spring Boot · Node.js · Express · REST API
-  </span>
-</div>
-
-<div class="tech-section">
-  <strong>
-    Databaser & Lagring
-  </strong>
-
-  <span>
-    MySQL · PostgreSQL · MongoDB · SQL · JPA/Hibernate · Flyway · Neon
-  </span>
-</div>
-
-<div class="tech-section">
-  <strong>
-    Arkitektur & Utvecklingsprinciper
-  </strong>
-
-  <span>
-    DDD · OOAD · Lagerindelad arkitektur · Domänmodellering · API-design
-  </span>
-</div>
-
-<div class="tech-section">
-  <strong>
-    Testning & Kvalitet
-  </strong>
-
-  <span>
-    Enhetstestning · Integrationstestning · Jest · Vitest · Cypress · React Testing Library
-  </span>
-</div>
-
-<div class="tech-section">
-  <strong>
-    DevOps & Deployment
-  </strong>
-
-  <span>
-    Docker · Docker Compose · Render · Nginx · CI/CD · Git · GitHub · Miljövariabler & produktionskonfiguration
-  </span>
-</div>
-
-<div class="tech-section">
-  <strong>
-    UX & Produktutveckling
-  </strong>
-
-  <span>
-    Figma · Wireframes · Prototyper · Responsiv design · Användarflöden
-  </span>
-</div>
-                  </div>
                 </div>
+
+                <!-- FRONTEND -->
+
+                <div class="tech-section">
+
+                  <strong>
+                    Frontend &amp; Webb
+                  </strong>
+
+                  <span>
+                    React · Next.js · HTML · CSS
+                    · Tailwind CSS · Sass
+                  </span>
+
+                </div>
+
+                <!-- BACKEND -->
+
+                <div class="tech-section">
+
+                  <strong>
+                    Backend &amp; API
+                  </strong>
+
+                  <span>
+                    Java · Spring Boot · Node.js
+                    · Express · REST API
+                  </span>
+
+                </div>
+
+                <!-- DATABASES -->
+
+                <div class="tech-section">
+
+                  <strong>
+                    Databaser &amp; Lagring
+                  </strong>
+
+                  <span>
+                    MySQL · PostgreSQL · MongoDB
+                    · SQL · JPA/Hibernate · Flyway · Neon
+                  </span>
+
+                </div>
+
+                <!-- ARCHITECTURE -->
+
+                <div class="tech-section">
+
+                  <strong>
+                    Arkitektur &amp; Utvecklingsprinciper
+                  </strong>
+
+                  <span>
+                    DDD · OOAD · Lagerindelad arkitektur
+                    · Domänmodellering · API-design
+                  </span>
+
+                </div>
+
+                <!-- TESTING -->
+
+                <div class="tech-section">
+
+                  <strong>
+                    Testning &amp; Kvalitet
+                  </strong>
+
+                  <span>
+                    Enhetstestning · Integrationstestning
+                    · Jest · Vitest · Cypress
+                    · React Testing Library
+                  </span>
+
+                </div>
+
+                <!-- DEVOPS -->
+
+                <div class="tech-section">
+
+                  <strong>
+                    DevOps &amp; Deployment
+                  </strong>
+
+                  <span>
+                    Docker · Docker Compose · Render
+                    · Nginx · CI/CD · Git · GitHub
+                    · Miljövariabler &amp;
+                    produktionskonfiguration
+                  </span>
+
+                </div>
+
+                <!-- UX -->
+
+                <div class="tech-section">
+
+                  <strong>
+                    UX &amp; Produktutveckling
+                  </strong>
+
+                  <span>
+                    Figma · Wireframes · Prototyper
+                    · Responsiv design · Användarflöden
+                  </span>
+
+                </div>
+
               </div>
+
             </div>
+
           </div>
+
         </div>
+
       </section>
 
       <!-- ==============================
@@ -862,18 +1115,26 @@
         id="kontakt"
         class="section section-alt"
       >
+
         <header class="section-header">
+
           <h2>
             Kontakt
           </h2>
 
           <p>
-            Berätta kort vad du behöver hjälp med, så återkommer jag.
+            Berätta kort vad du behöver hjälp med,
+            så återkommer jag.
           </p>
+
         </header>
 
         <div class="contact-layout">
+
+          <!-- CONTACT INFORMATION -->
+
           <div class="contact-block">
+
             <p class="contact-line">
               Mail:
 
@@ -888,24 +1149,29 @@
               <a
                 href="https://www.linkedin.com/in/ronja-fagerdahl"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 www.linkedin.com/in/ronja-fagerdahl
               </a>
             </p>
 
             <p class="contact-note">
-              Du kan skriva direkt här på sidan eller via mail/LinkedIn
-              <br />
+              Du kan skriva direkt här på sidan
+              eller via mail/LinkedIn
             </p>
+
           </div>
+
+          <!-- CONTACT FORM -->
 
           <form
             class="contact-form"
             action="https://formspree.io/f/mvgedrvz"
             method="POST"
           >
+
             <div class="form-field">
+
               <label for="name">
                 Namn
               </label>
@@ -914,11 +1180,14 @@
                 type="text"
                 id="name"
                 name="name"
+                autocomplete="name"
                 required
               />
+
             </div>
 
             <div class="form-field">
+
               <label for="email">
                 E-post
               </label>
@@ -927,11 +1196,14 @@
                 type="email"
                 id="email"
                 name="email"
+                autocomplete="email"
                 required
               />
+
             </div>
 
             <div class="form-field">
+
               <label for="message">
                 Meddelande
               </label>
@@ -942,6 +1214,7 @@
                 rows="4"
                 required
               ></textarea>
+
             </div>
 
             <button
@@ -951,15 +1224,20 @@
               Skicka meddelande
             </button>
 
-            <p class="form-hint">
-              Jag återkommer så snart jag kan - oftast inom 1–2
-              arbetsdagar.
+            <p
+              class="form-hint"
+              aria-live="polite"
+            >
+              Jag återkommer så snart jag kan -
+              oftast inom 1–2 arbetsdagar.
             </p>
+
+            <!-- FORMSPREE CONFIGURATION -->
 
             <input
               type="hidden"
               name="_subject"
-              value="Ny förfrågan från Web & Wonder"
+              value="Ny förfrågan från Web &amp; Wonder"
             />
 
             <input
@@ -967,15 +1245,27 @@
               name="_template"
               value="table"
             />
+
           </form>
+
         </div>
+
       </section>
+
     </main>
 
+    <!-- ==============================
+         FOOTER
+    ============================== -->
+
     <footer class="site-footer">
+
       <p>
-        © 2026 Web &amp; Wonder · Webb- och Systemutveckling av Ronja Fagerdahl
+        © 2026 Web &amp; Wonder · Webb- och
+        Systemutveckling av Ronja Fagerdahl
       </p>
+
     </footer>
+
   </body>
 </html>

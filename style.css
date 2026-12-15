@@ -1501,20 +1501,15 @@ strong {
 }
 
 /* OM MIG — RUBRIK */
+/* OM MIG — RUBRIK */
 
 #om > .section-header h2 {
   grid-area: title;
-
   width: 100%;
-
   max-width: 100%;
-
   margin: 0 0 0.75rem;
-
   font-size: var(--font-h2);
-
   color: var(--plum-dark);
-
   text-align: left;
 }
 
@@ -2954,12 +2949,11 @@ textarea::placeholder {
   }
 
   #om > .section-header h2 {
-    width: 100%;
-
-    margin: 0;
-
-    text-align: left;
-  }
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  justify-self: center;
+}
 
   .about-photo {
     justify-self: center;
@@ -3707,5 +3701,23 @@ textarea::placeholder {
     break-inside: avoid;
 
     box-shadow: none;
+  }
+  
+}
+/* ==============================
+   OM MIG — MOBIL
+============================== */
+
+@media (max-width: 768px) {
+  #om .about-photo {
+    justify-self: center;
+    margin-inline: auto;
+  }
+
+  #om .about-tagline {
+    text-align: center;
+    justify-self: center;
+    margin-inline: auto;
+    text-wrap: balance;
   }
 }
