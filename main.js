@@ -1,6 +1,6 @@
-// ==============================
-// API
-// ==============================
+// ======================================================
+// 01. API
+// ======================================================
 
 const API_BASE_URL =
   window.location.hostname === "localhost" ||
@@ -8,11 +8,13 @@ const API_BASE_URL =
     ? "http://localhost:3000"
     : "https://api.webwonder.se";
 
-// ==============================
-// Helpers FOR A DRY CODEBASE
-// ==============================
 
-const $ = (selector, root = document) => root.querySelector(selector);
+// ======================================================
+// 02. HELPERS
+// ======================================================
+
+const $ = (selector, root = document) =>
+  root.querySelector(selector);
 
 const $$ = (selector, root = document) =>
   Array.from(root.querySelectorAll(selector));
@@ -25,10 +27,11 @@ const escapeHtml = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
 
-// ==============================
-// Testimonials
-// Carousel + autoslide
-// ==============================
+
+// ======================================================
+// 03. TESTIMONIALS
+// CAROUSEL & AUTOMATIC SLIDESHOW
+// ======================================================
 
 (async () => {
   const track = $(".testimonial-track");
@@ -46,11 +49,16 @@ const escapeHtml = (value) =>
   const AUTO_DELAY = 6000;
   const RESTART_DELAY = 8000;
 
-  const showEmptyState = (message = "Verifierade omdömen kommer snart.") => {
+  // EMPTY STATE
+
+  const showEmptyState = (
+    message = "Verifierade omdömen kommer snart."
+  ) => {
     track.style.transform = "";
 
     track.innerHTML = `
       <article class="testimonial-slide active">
+
         <div class="t-avatar">✨</div>
 
         <p class="t-quote">
@@ -60,6 +68,7 @@ const escapeHtml = (value) =>
         <p class="t-name">
           Web &amp; Wonder
         </p>
+
       </article>
     `;
 
@@ -69,25 +78,41 @@ const escapeHtml = (value) =>
     if (next) next.hidden = true;
   };
 
+  // LOAD REVIEWS
+
   const loadReviews = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/reviews`);
+      const response = await fetch(
+        `${API_BASE_URL}/api/reviews`
+      );
 
       if (!response.ok) {
-        throw new Error("Kunde inte hämta recensionerna.");
+        throw new Error(
+          "Kunde inte hämta recensionerna."
+        );
       }
 
-      const contentType = response.headers.get("content-type");
+      const contentType = response.headers.get(
+        "content-type"
+      );
 
       if (!contentType?.includes("application/json")) {
-        throw new Error("Servern returnerade ett oväntat svar.");
+        throw new Error(
+          "Servern returnerade ett oväntat svar."
+        );
       }
 
       reviews = await response.json();
-    } catch (error) {
-      console.error("Kunde inte hämta recensioner:", error);
 
-      showEmptyState("Kunde inte ladda kundomdömen just nu.");
+    } catch (error) {
+      console.error(
+        "Kunde inte hämta recensioner:",
+        error
+      );
+
+      showEmptyState(
+        "Kunde inte ladda kundomdömen just nu."
+      );
 
       return false;
     }
@@ -95,9 +120,12 @@ const escapeHtml = (value) =>
     return true;
   };
 
+  // BUILD HTML
+
   const buildMarkup = () => {
     if (reviews.length === 0) {
       showEmptyState();
+
       return;
     }
 
@@ -113,8 +141,11 @@ const escapeHtml = (value) =>
       .map(
         (review, reviewIndex) => `
           <article
-            class="testimonial-slide ${reviewIndex === 0 ? "active" : ""}"
+            class="testimonial-slide ${
+              reviewIndex === 0 ? "active" : ""
+            }"
           >
+
             <div class="t-avatar">✨</div>
 
             <p class="t-quote">
@@ -122,18 +153,23 @@ const escapeHtml = (value) =>
             </p>
 
             <p class="t-name">
+
               ${escapeHtml(review.name)}
 
               ${
                 review.role || review.company
                   ? ` · ${escapeHtml(
-                      [review.role, review.company].filter(Boolean).join(", "),
+                      [review.role, review.company]
+                        .filter(Boolean)
+                        .join(", ")
                     )}`
                   : ""
               }
+
             </p>
+
           </article>
-        `,
+        `
       )
       .join("");
 
@@ -141,13 +177,17 @@ const escapeHtml = (value) =>
       .map(
         (_, dotIndex) => `
           <button
-            class="t-dot ${dotIndex === 0 ? "active" : ""}"
+            class="t-dot ${
+              dotIndex === 0 ? "active" : ""
+            }"
             type="button"
             data-index="${dotIndex}"
             aria-label="Visa kundomdöme ${dotIndex + 1}"
-            aria-selected="${dotIndex === 0 ? "true" : "false"}"
+            aria-selected="${
+              dotIndex === 0 ? "true" : "false"
+            }"
           ></button>
-        `,
+        `
       )
       .join("");
   };
@@ -162,15 +202,19 @@ const escapeHtml = (value) =>
 
   const dots = $$(".t-dot", dotsWrap);
 
-  if (reviews.length === 0) {
-    return;
-  }
+  if (reviews.length === 0) return;
+
+  // RENDER CURRENT SLIDE
 
   const render = () => {
-    track.style.transform = `translateX(-${index * 100}%)`;
+    track.style.transform =
+      `translateX(-${index * 100}%)`;
 
     slides.forEach((slide, slideIndex) => {
-      slide.classList.toggle("active", slideIndex === index);
+      slide.classList.toggle(
+        "active",
+        slideIndex === index
+      );
     });
 
     dots.forEach((dot, dotIndex) => {
@@ -178,23 +222,29 @@ const escapeHtml = (value) =>
 
       dot.classList.toggle("active", isActive);
 
-      dot.setAttribute("aria-selected", String(isActive));
+      dot.setAttribute(
+        "aria-selected",
+        String(isActive)
+      );
     });
   };
 
+  // CHANGE SLIDE
+
   const setIndex = (nextIndex) => {
-    index = (nextIndex + slides.length) % slides.length;
+    index =
+      (nextIndex + slides.length) % slides.length;
 
     render();
   };
 
   const step = (direction) => {
-    if (slides.length <= 1) {
-      return;
-    }
+    if (slides.length <= 1) return;
 
     setIndex(index + direction);
   };
+
+  // AUTOMATIC SLIDESHOW
 
   const stopAuto = () => {
     if (intervalId) {
@@ -207,11 +257,12 @@ const escapeHtml = (value) =>
   const startAuto = () => {
     stopAuto();
 
-    if (slides.length <= 1) {
-      return;
-    }
+    if (slides.length <= 1) return;
 
-    intervalId = setInterval(() => step(1), AUTO_DELAY);
+    intervalId = setInterval(
+      () => step(1),
+      AUTO_DELAY
+    );
   };
 
   const pauseAndRestart = () => {
@@ -221,22 +272,29 @@ const escapeHtml = (value) =>
       clearTimeout(restartTimeoutId);
     }
 
-    if (slides.length <= 1) {
-      return;
-    }
+    if (slides.length <= 1) return;
 
-    restartTimeoutId = setTimeout(startAuto, RESTART_DELAY);
+    restartTimeoutId = setTimeout(
+      startAuto,
+      RESTART_DELAY
+    );
   };
+
+  // NAVIGATION BUTTONS
 
   next?.addEventListener("click", () => {
     step(1);
+
     pauseAndRestart();
   });
 
   prev?.addEventListener("click", () => {
     step(-1);
+
     pauseAndRestart();
   });
+
+  // DOT NAVIGATION
 
   dotsWrap.addEventListener("click", (event) => {
     const target = event.target;
@@ -247,85 +305,322 @@ const escapeHtml = (value) =>
 
     const nextIndex = Number(target.dataset.index);
 
-    if (Number.isNaN(nextIndex)) {
-      return;
-    }
+    if (Number.isNaN(nextIndex)) return;
 
     setIndex(nextIndex);
+
     pauseAndRestart();
   });
 
   render();
+
   startAuto();
 })();
 
-// ==============================
-// Review form toggle
-// ==============================
+
+// ======================================================
+// 04. INTERACTIVE SECTIONS
+// AI, BILLING, REVIEWS, MOBILE MENU & TECH MODAL
+// ======================================================
 
 (() => {
-  const reviewSection = $(".review-section");
 
-  const toggle = $(".review-toggle");
+  // ELEMENTS
 
-  const wrapper = $(".review-form-wrapper");
+  const details = $$(
+    "details.ai-details, details.billing-details"
+  );
 
-  if (!reviewSection || !toggle || !wrapper) {
-    return;
-  }
+  const reviews = $(".review-section");
 
-  const setOpen = (isOpen) => {
-    toggle.setAttribute("aria-expanded", String(isOpen));
+  const button = $(".review-toggle");
 
-    wrapper.hidden = !isOpen;
+  const panel = $(".review-form-wrapper");
 
-    toggle.classList.toggle("is-open", isOpen);
+  const menu = $(".main-nav");
 
-    if (isOpen) {
-      setTimeout(() => {
-        $("#review-name")?.focus();
-      }, 100);
+  const hamburger = $(".nav-toggle");
+
+  const modal = $("#techModal");
+
+  const trigger = $(".tech-trigger");
+
+  const dialog = modal?.querySelector(
+    ".tech-modal-content"
+  );
+
+  const closeButton = modal?.querySelector(
+    ".tech-modal-close"
+  );
+
+
+  // ====================================================
+  // CURRENT STATE
+  // ====================================================
+
+  const reviewOpen = () =>
+    button?.getAttribute("aria-expanded") === "true";
+
+  const menuOpen = () =>
+    menu?.classList.contains("is-open");
+
+  const modalOpen = () =>
+    modal?.classList.contains("active");
+
+
+  // ====================================================
+  // REVIEW FORM
+  // ====================================================
+
+  const setReview = (open) => {
+    if (!button || !panel) return;
+
+    button.setAttribute(
+      "aria-expanded",
+      String(open)
+    );
+
+    button.classList.toggle(
+      "is-open",
+      open
+    );
+
+    panel.hidden = !open;
+
+    if (open) {
+      $("#review-name")?.focus({
+        preventScroll: true,
+      });
     }
   };
 
-  // Klick på recensionsrutan → öppna/stäng
-  toggle.addEventListener("click", () => {
-    const isOpen = toggle.getAttribute("aria-expanded") === "true";
 
-    setOpen(!isOpen);
-  });
+  // ====================================================
+  // MOBILE NAVIGATION
+  // ====================================================
 
-  // Dubbelklick utanför → stäng
-  document.addEventListener("dblclick", (event) => {
-    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+  const setMenu = (open) => {
+    if (!menu || !hamburger) return;
 
-    if (!isOpen) return;
+    menu.classList.toggle(
+      "is-open",
+      open
+    );
 
-    if (reviewSection.contains(event.target)) {
-      return;
+    hamburger.setAttribute(
+      "aria-expanded",
+      String(open)
+    );
+
+    hamburger.setAttribute(
+      "aria-label",
+      open ? "Stäng meny" : "Öppna meny"
+    );
+  };
+
+
+  // ====================================================
+  // TECHNICAL STACK MODAL
+  // ====================================================
+
+  const setModal = (open) => {
+    if (!modal || !dialog) return;
+
+    if (!open) {
+      trigger?.focus({
+        preventScroll: true,
+      });
     }
 
-    setOpen(false);
+    modal.classList.toggle(
+      "active",
+      open
+    );
+
+    modal.setAttribute(
+      "aria-hidden",
+      String(!open)
+    );
+
+    if (open) {
+      (closeButton ?? dialog).focus();
+    }
+  };
+
+
+  // ====================================================
+  // REVIEW TOGGLE
+  // ====================================================
+
+  button?.addEventListener("click", () => {
+    setReview(!reviewOpen());
   });
 
-  // ESC → stäng
+
+  // ====================================================
+  // MOBILE MENU TOGGLE
+  // ====================================================
+
+  hamburger?.addEventListener("click", () => {
+    setMenu(!menuOpen());
+  });
+
+  // Close menu when a navigation link is selected
+
+  menu?.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      setMenu(false);
+    }
+  });
+
+
+  // ====================================================
+  // TECH MODAL EVENTS
+  // ====================================================
+
+  trigger?.addEventListener("click", () => {
+    setModal(true);
+  });
+
+  closeButton?.addEventListener("click", () => {
+    setModal(false);
+  });
+
+  // Close when clicking outside the dialog
+
+  modal?.addEventListener("click", (event) => {
+    if (!dialog?.contains(event.target)) {
+      setModal(false);
+    }
+  });
+
+
+  // ====================================================
+  // CLICK OUTSIDE TO CLOSE
+  // ====================================================
+
+  document.addEventListener("click", ({ target }) => {
+
+    // AI & BILLING
+
+    for (const section of details) {
+      if (
+        section.open &&
+        !section.contains(target)
+      ) {
+        section.open = false;
+      }
+    }
+
+    // REVIEW FORM
+
+    if (
+      reviewOpen() &&
+      !reviews?.contains(target)
+    ) {
+      setReview(false);
+    }
+
+    // MOBILE MENU
+
+    if (
+      menuOpen() &&
+      !menu.contains(target) &&
+      !hamburger?.contains(target)
+    ) {
+      setMenu(false);
+    }
+  });
+
+
+  // ====================================================
+  // KEYBOARD ACCESSIBILITY
+  // ESCAPE & TAB
+  // ====================================================
+
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") {
+    if (
+      event.defaultPrevented ||
+      event.isComposing
+    ) {
       return;
     }
 
-    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    // TECH MODAL
 
-    if (!isOpen) return;
+    if (modalOpen()) {
 
-    setOpen(false);
-    toggle.focus();
+      if (event.key === "Escape") {
+        setModal(false);
+      }
+
+      // Keep keyboard focus inside the modal
+
+      if (event.key === "Tab") {
+
+        const items = $$(
+          "button:not(:disabled), a[href], [tabindex='0']",
+          dialog
+        );
+
+        const first = items[0] ?? dialog;
+
+        const last = items.at(-1) ?? dialog;
+
+        if (
+          document.activeElement ===
+            (event.shiftKey ? first : last) ||
+          !dialog.contains(document.activeElement)
+        ) {
+          event.preventDefault();
+
+          (event.shiftKey ? last : first).focus();
+        }
+      }
+
+      return;
+    }
+
+    if (event.key !== "Escape") return;
+
+    // MOBILE MENU
+
+    if (menuOpen()) {
+
+      setMenu(false);
+
+      hamburger?.focus();
+
+    // REVIEW FORM
+
+    } else if (reviewOpen()) {
+
+      setReview(false);
+
+      button.focus();
+
+    // AI & BILLING
+
+    } else {
+
+      const section = details.find(
+        (item) => item.open
+      );
+
+      if (!section) return;
+
+      section.open = false;
+
+      $("summary", section)?.focus();
+    }
   });
+
 })();
 
-// ==============================
-// Submit review
-// ==============================
+
+// ======================================================
+// 05. SUBMIT REVIEW
+// ======================================================
 
 (() => {
   const form = $(".review-form");
@@ -341,7 +636,10 @@ const escapeHtml = (value) =>
 
     message.textContent = text;
 
-    message.classList.remove("success", "error");
+    message.classList.remove(
+      "success",
+      "error"
+    );
 
     if (type) {
       message.classList.add(type);
@@ -354,32 +652,54 @@ const escapeHtml = (value) =>
     const formData = new FormData(form);
 
     const review = {
-      name: String(formData.get("name") ?? "").trim(),
+      name: String(
+        formData.get("name") ?? ""
+      ).trim(),
 
-      email: String(formData.get("email") ?? "").trim(),
+      email: String(
+        formData.get("email") ?? ""
+      ).trim(),
 
-      role: String(formData.get("role") ?? "").trim(),
+      role: String(
+        formData.get("role") ?? ""
+      ).trim(),
 
-      company: String(formData.get("company") ?? "").trim(),
+      company: String(
+        formData.get("company") ?? ""
+      ).trim(),
 
-      quote: String(formData.get("quote") ?? "").trim(),
+      quote: String(
+        formData.get("quote") ?? ""
+      ).trim(),
 
-      website: String(formData.get("website") ?? "").trim(),
+      website: String(
+        formData.get("website") ?? ""
+      ).trim(),
     };
 
     setMessage("");
 
+    // VALIDATION
+
     if (!review.name) {
-      setMessage("Du måste ange ditt namn.", "error");
+      setMessage(
+        "Du måste ange ditt namn.",
+        "error"
+      );
 
       return;
     }
 
     if (review.quote.length < 10) {
-      setMessage("Recensionen måste innehålla minst 10 tecken.", "error");
+      setMessage(
+        "Recensionen måste innehålla minst 10 tecken.",
+        "error"
+      );
 
       return;
     }
+
+    // SEND REVIEW
 
     try {
       if (submitButton) {
@@ -388,29 +708,40 @@ const escapeHtml = (value) =>
         submitButton.textContent = "Skickar...";
       }
 
-      const response = await fetch(`${API_BASE_URL}/api/reviews`, {
-        method: "POST",
+      const response = await fetch(
+        `${API_BASE_URL}/api/reviews`,
+        {
+          method: "POST",
 
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
 
-        body: JSON.stringify(review),
-      });
+          body: JSON.stringify(review),
+        }
+      );
 
-      const contentType = response.headers.get("content-type");
+      const contentType = response.headers.get(
+        "content-type"
+      );
 
-      const result = contentType?.includes("application/json")
-        ? await response.json()
-        : null;
+      const result =
+        contentType?.includes("application/json")
+          ? await response.json()
+          : null;
 
       if (!response.ok) {
-        throw new Error(result?.message || "Recensionen kunde inte skickas.");
+        throw new Error(
+          result?.message ||
+            "Recensionen kunde inte skickas."
+        );
       }
 
       if (!result) {
-        throw new Error("Servern returnerade ett oväntat svar.");
+        throw new Error(
+          "Servern returnerade ett oväntat svar."
+        );
       }
 
       form.reset();
@@ -418,85 +749,40 @@ const escapeHtml = (value) =>
       setMessage(
         result.message ||
           "Tack! Din recension har skickats och väntar på godkännande.",
-        "success",
+        "success"
       );
+
     } catch (error) {
-      console.error("Kunde inte skicka recension:", error);
+
+      console.error(
+        "Kunde inte skicka recension:",
+        error
+      );
 
       setMessage(
-        error instanceof Error ? error.message : "Något gick fel. Försök igen.",
-        "error",
+        error instanceof Error
+          ? error.message
+          : "Något gick fel. Försök igen.",
+        "error"
       );
+
     } finally {
+
       if (submitButton) {
         submitButton.disabled = false;
 
-        submitButton.textContent = "Skicka recension";
+        submitButton.textContent =
+          "Skicka recension";
       }
     }
   });
 })();
 
-// ==============================
-// Tech modal
-// ==============================
 
-(() => {
-  const trigger = $(".tech-trigger");
-
-  const modal = $("#techModal");
-
-  if (!trigger || !modal) {
-    return;
-  }
-
-  const closeBtn = $(".tech-modal-close", modal);
-
-  const backdrop = $(".tech-modal-backdrop", modal);
-
-  const dialog = $(".tech-modal-content", modal);
-
-  let lastFocused = null;
-
-  const open = () => {
-    lastFocused = document.activeElement;
-
-    modal.classList.add("active");
-
-    modal.setAttribute("aria-hidden", "false");
-
-    (closeBtn || dialog)?.focus?.();
-  };
-
-  const close = () => {
-    modal.classList.remove("active");
-
-    modal.setAttribute("aria-hidden", "true");
-
-    lastFocused?.focus?.();
-  };
-
-  trigger.addEventListener("click", open);
-
-  closeBtn?.addEventListener("click", close);
-
-  backdrop?.addEventListener("click", close);
-
-  document.addEventListener("keydown", (event) => {
-    if (!modal.classList.contains("active")) {
-      return;
-    }
-
-    if (event.key === "Escape") {
-      close();
-    }
-  });
-})();
-
-// ==============================
-// Contact form
-// Formspree
-// ==============================
+// ======================================================
+// 06. CONTACT FORM
+// FORMSPREE
+// ======================================================
 
 (() => {
   const form = $(".contact-form");
@@ -522,80 +808,39 @@ const escapeHtml = (value) =>
     event.preventDefault();
 
     try {
-      const response = await fetch(form.action, {
-        method: "POST",
+      const response = await fetch(
+        form.action,
+        {
+          method: "POST",
 
-        body: new FormData(form),
+          body: new FormData(form),
 
-        headers: {
-          Accept: "application/json",
-        },
-      });
+          headers: {
+            Accept: "application/json",
+          },
+        }
+      );
 
       if (!response.ok) {
         throw new Error("Form submit failed");
       }
 
       form.innerHTML = successMarkup;
+
     } catch {
+
       alert(
-        "Något gick fel. Försök igen senare, eller mejla mig på ronjafagerdahl@gmail.com.",
+        "Något gick fel. Försök igen senare, eller mejla mig på ronjafagerdahl@gmail.com."
       );
     }
   });
 })();
 
-// ==============================
-// Mobile nav
-// ==============================
 
-(() => {
-  const toggle = $(".nav-toggle");
-
-  const nav = $(".main-nav");
-
-  if (!toggle || !nav) {
-    return;
-  }
-
-  const setOpen = (isOpen) => {
-    nav.classList.toggle("is-open", isOpen);
-
-    toggle.setAttribute("aria-expanded", String(isOpen));
-  };
-
-  const close = () => {
-    setOpen(false);
-  };
-
-  const toggleOpen = () => {
-    setOpen(!nav.classList.contains("is-open"));
-  };
-
-  toggle.addEventListener("click", toggleOpen);
-
-  $$("a", nav).forEach((link) => {
-    link.addEventListener("click", close);
-  });
-
-  document.addEventListener("click", (event) => {
-    if (nav.contains(event.target) || toggle.contains(event.target)) {
-      return;
-    }
-
-    close();
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      close();
-    }
-  });
-})();
-
-// ==============================
-// Header hide on scroll
-// ==============================
+// ======================================================
+// 07. HEADER
+// HIDE ON SCROLL
+// ======================================================
 
 (() => {
   const header = $(".site-header");
@@ -608,12 +853,18 @@ const escapeHtml = (value) =>
 
   window.addEventListener(
     "scroll",
+
     () => {
       const y = window.scrollY;
 
       const diff = y - lastY;
 
-      if (y < 40) {
+      // Keep header visible when menu is open
+
+      if (
+        y < 40 ||
+        $(".main-nav.is-open")
+      ) {
         header.classList.remove("is-hidden");
 
         lastY = y;
@@ -621,9 +872,13 @@ const escapeHtml = (value) =>
         return;
       }
 
+      // Scroll down
+
       if (diff > threshold) {
         header.classList.add("is-hidden");
       }
+
+      // Scroll up
 
       if (diff < -threshold) {
         header.classList.remove("is-hidden");
@@ -631,8 +886,9 @@ const escapeHtml = (value) =>
 
       lastY = y;
     },
+
     {
       passive: true,
-    },
+    }
   );
 })();
